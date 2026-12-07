@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наш календарик</title>
+<style>
+:root{--bg:linear-gradient(180deg,#f1e0c8 0%,#f7ecdc 45%,#fbf5ea 100%);--card:rgba(255,251,244,.82);--tx:#4a1220;--mut:#9a7a70;--soft:#f1e1cb;--ac:linear-gradient(135deg,#9a2a40,#5e1424);--acc:#8c2338;--sh:0 10px 30px rgba(94,20,36,.16);--sky:linear-gradient(#f3d8bb,#fcefde 72%);--gr:linear-gradient(#8c2338,#5e1424);--cl:#fff7ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:linear-gradient(180deg,#3d0f1b 0%,#240912 100%);--card:rgba(245,230,211,.08);--tx:#f6e7d4;--mut:#c4a698;--soft:rgba(245,230,211,.1);--ac:linear-gradient(135deg,#b23a52,#7a1e30);--acc:#d0586f;--sh:0 10px 30px rgba(0,0,0,.4);--sky:linear-gradient(#4a1626,#7d2c3e 85%);--gr:linear-gradient(#5e1424,#3a0b17);--cl:#a8737d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:linear-gradient(180deg,#3d0f1b 0%,#240912 100%);--card:rgba(245,230,211,.08);--tx:#f6e7d4;--mut:#c4a698;--soft:rgba(245,230,211,.1);--ac:linear-gradient(135deg,#b23a52,#7a1e30);--acc:#d0586f;--sh:0 10px 30px rgba(0,0,0,.4);--sky:linear-gradient(#4a1626,#7d2c3e 85%);--gr:linear-gradient(#5e1424,#3a0b17);--cl:#a8737d;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg);min-height:100%}body{margin:0;color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:var(--bg)}
+.w{max-width:480px;margin:0 auto;padding:14px 14px 30px}
+.ttl{font-size:26px;font-weight:800;background:var(--ac);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
+.sub{font-size:12px;color:var(--mut);margin:2px 0 12px}
+#S{position:relative;height:190px;border-radius:28px;overflow:hidden;background:var(--sky);box-shadow:var(--sh);margin-bottom:12px}
+.sun{position:absolute;right:22px;top:16px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#fff3cf,#e9c27a);box-shadow:0 0 24px #f2d596}
+.cl{position:absolute;height:20px;border-radius:20px;background:var(--cl);opacity:.9;animation:dr 30s linear infinite alternate}
+.cl::before{content:"";position:absolute;left:12px;top:-10px;width:26px;height:26px;border-radius:50%;background:inherit}
+.c1{width:70px;left:20px;top:26px}.c2{width:54px;left:150px;top:50px;animation-duration:42s}
+@keyframes dr{to{transform:translateX(70px)}}
+.gr{position:absolute;left:-10%;right:-10%;bottom:-30px;height:92px;border-radius:50%;background:var(--gr)}
+#L{position:absolute;inset:0;pointer-events:none;z-index:5}
+.b{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b img{display:block;height:84px}
+#pair{position:absolute;display:none;height:130px}
+.fl{position:relative;transform-origin:50% 100%}
+.fl::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:7px;border-radius:50%;background:rgba(0,0,0,.2);filter:blur(2px);z-index:-1}
+.bu{position:absolute;left:50%;top:-26px;font-size:20px;transform:translateX(-50%);opacity:0;transition:opacity .25s;white-space:nowrap}
+.hr{position:absolute;font-size:18px;pointer-events:none;z-index:8;animation:up 1.4s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-55px) scale(1.2)}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh);border-radius:22px;padding:8px 16px;font-size:14px;z-index:60;display:none}
+button{font:inherit;border:0;border-radius:16px;padding:12px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(94,20,36,.3)}
+button:active{transform:scale(.97)}
+.btns{display:flex;gap:8px;margin-bottom:12px}.btns button{flex:1;padding:11px 4px;font-size:14px;background:var(--card);color:var(--tx);box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.cap{text-align:center;color:var(--mut);font-size:13px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:18px}
+.nav button{background:var(--soft);color:var(--tx);box-shadow:none;width:40px;height:40px;padding:0;font-size:20px;border-radius:14px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dn{color:var(--mut);font-size:12px;padding-bottom:4px}
+.d{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;position:relative;font-weight:500}
+.d.t{box-shadow:inset 0 0 0 2px var(--acc)}.d.s{background:var(--ac);color:#fff;box-shadow:0 6px 14px rgba(94,20,36,.4);font-weight:700}
+.d i{width:5px;height:5px;border-radius:50%;background:var(--acc);position:absolute;bottom:4px}.d.s i{background:#fff}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input{font:inherit;padding:12px;border-radius:14px;border:0;background:var(--soft);color:var(--tx);width:100%;min-width:0}
+.f input:first-child,.f button{grid-column:1/3}
+.p{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;background:var(--soft);border-radius:18px}
+.p .m{flex:1}.p small{color:var(--mut);display:block}.p input[type=checkbox]{accent-color:#8c2338;width:22px;height:22px;flex:none}
+.p.dn2 b{text-decoration:line-through;opacity:.45}
+.p button{background:none;box-shadow:none;color:var(--mut);padding:4px 8px;font-size:18px}
+</style>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script></head><body><div class="w">
+<div class="ttl">Наш календарик</div><div class="sub" id="st">Подключаюсь…</div>
+<div class="card" id="inv" style="display:none"><b>Позови вторую половинку 💌</b><div class="cap" style="margin:6px 0 10px">Отправь ей ссылку, и календарь станет общим</div><button style="width:100%" onclick="invite()">Отправить приглашение</button><div class="f" style="margin-top:10px"><input id="jc" placeholder="Или введи код пары" maxlength="8" style="grid-column:auto"><button onclick="joinCode()" style="grid-column:auto">Войти</button></div><div class="cap" style="margin-top:8px">Твой код: <b id="mycode"></b></div></div>
+<div id="S"><div class="cl c1"></div><div class="cl c2"></div><div class="sun"></div><div class="gr"></div><div id="L"></div></div>
+<div class="btns"><button onclick="act('hug')">🤗 Обнять</button><button onclick="act('love')">💕 Люблю</button><button onclick="act('poke')">😤 Дразнить</button></div>
+<div class="card"><div class="nav"><button onclick="mv(-1)">‹</button><span id="mt"></span><button onclick="mv(1)">›</button></div><div class="g" id="g"></div></div>
+<div class="card"><b id="sd"></b><div id="dl"></div>
+<div class="f" style="margin-top:10px"><input id="ti" placeholder="Что планируем?" maxlength="80"><input id="da" type="date"><input id="tm" type="time"><button onclick="add()">Добавить план 💕</button></div></div>
+<div class="card"><b>Ближайшие планы</b><div id="up"></div></div>
+</div><div id="toast"></div>
+<script>
+const TXT={hug:"🤗 Мишки обнимаются!",love:"💕 Мишки любят друг друга",poke:"😤 Кто-то обиделся…"};
+const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const $=i=>document.getElementById(i),iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=iso(new Date());let plans=[],sel=today,cur=new Date(),db=null,me="",hideT;
+cur.setDate(1);
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+const CM={f:"#fffafa",p:"#ffc9d3",b:"#fff0f2",e:"#ffb6c4",c:"#ff9db0",m:"#fff3f3"},CC={f:"#c98f57",p:"#a8723f",b:"#e8c89c",e:"#a8723f",c:"#e58f6a",m:"#ecd0a6"};
+function bearSVG(c){const S='stroke="#3a2620" stroke-width="3" stroke-linejoin="round"',D='stroke="#2b1d18" stroke-width="3" fill="none" stroke-linecap="round"';
+const leg=(n,x)=>'<g class="'+n+'"><ellipse cx="'+x+'" cy="132" rx="14" ry="12" fill="'+c.f+'" '+S+'/><ellipse cx="'+x+'" cy="137" rx="7" ry="5" fill="'+c.p+'"/></g>';
+const arm=(n,x)=>'<g class="'+n+'"><ellipse cx="'+x+'" cy="100" rx="10" ry="18" fill="'+c.f+'" '+S+'/></g>';
+const ear=x=>'<circle cx="'+x+'" cy="20" r="13" fill="'+c.f+'" '+S+'/><circle cx="'+x+'" cy="21" r="7" fill="'+c.e+'"/>';
+return '<svg viewBox="0 0 120 150" width="80" height="100" style="display:block;overflow:visible">'+leg("legL",42)+leg("legR",78)+
+'<ellipse cx="60" cy="98" rx="34" ry="31" fill="'+c.f+'" '+S+'/><ellipse cx="60" cy="105" rx="20" ry="18" fill="'+c.b+'"/>'+arm("armL",25)+arm("armR",95)+
+'<g class="head">'+ear(31)+ear(89)+'<circle cx="60" cy="50" r="36" fill="'+c.f+'" '+S+'/><circle cx="35" cy="62" r="7" fill="'+c.c+'" opacity=".7"/><circle cx="85" cy="62" r="7" fill="'+c.c+'" opacity=".7"/>'+
+'<ellipse cx="60" cy="62" rx="13" ry="10" fill="'+c.m+'"/><ellipse cx="60" cy="57" rx="4.5" ry="3" fill="#2b1d18"/>'+
+'<g class="eyes" transform="translate(2 0)"><g class="eo"><ellipse cx="46" cy="50" rx="4.5" ry="5.5" fill="#2b1d18"/><ellipse cx="74" cy="50" rx="4.5" ry="5.5" fill="#2b1d18"/><circle cx="47.5" cy="48" r="1.6" fill="#fff"/><circle cx="75.5" cy="48" r="1.6" fill="#fff"/></g>'+
+'<g class="eh" style="display:none"><path d="M40 53Q46 44 52 53M68 53Q74 44 80 53" '+D+'/></g><g class="ec" style="display:none"><path d="M40 49Q46 56 52 49M68 49Q74 56 80 49" '+D+'/></g></g>'+
+'<path class="ms" d="M54 67Q60 73 66 67" '+D+' stroke-width="2.5"/><path class="mo" style="display:none" d="M53 66Q60 80 67 66Z" fill="#8a2f40" stroke="#2b1d18" stroke-width="2.5" stroke-linejoin="round"/><path class="mp" style="display:none" d="M54 70Q60 65 66 70" '+D+' stroke-width="2.5"/></g></svg>'}
+const SW=()=>$("S").clientWidth,SH=()=>$("S").clientHeight,rx=()=>Math.random()*Math.max(10,SW()-90),ry=()=>SH()*.3+Math.random()*SH()*.15,pk=a=>a[Math.random()*a.length|0];
+function mkBear(c,x,y,d){const e=document.createElement("div");e.className="b";e.innerHTML='<div class="fl">'+bearSVG(c)+'</div><span class="bu"></span>';$("L").appendChild(e);
+const g=n=>e.querySelector("."+n),b={e,f:g("fl"),bu:g("bu"),x,y,d,s:"walk",ph:Math.random()*6,sp:50,jy:0,jv:0,t:0,cl:0,cr:0,ch:0,bl:0,bn:2,es:"",ms:"",pose:null,tx:x,ty:y,
+q:{aL:g("armL"),aR:g("armR"),lL:g("legL"),lR:g("legR"),h:g("head"),eo:g("eo"),eh:g("eh"),ec:g("ec"),ms:g("ms"),mo:g("mo"),mp:g("mp")}};e.onclick=()=>poke(b);return b}
+const B=[mkBear(CM,40,70,1),mkBear(CC,230,85,-1)];let sc=null,pend=null,T=0;
+function wander(b){b.tx=rx();b.ty=ry()}B.forEach(wander);
+function say(b,t,ms){b.bu.textContent=t;b.bu.style.opacity=1;clearTimeout(b.bt);b.bt=setTimeout(()=>b.bu.style.opacity=0,ms||2200)}
+function heart(b,n){for(let i=0;i<n;i++){const h=document.createElement("span");h.className="hr";h.textContent=["💕","❤️","💗"][i%3];h.style.left=(b.x+20+Math.random()*40)+"px";h.style.top=(b.y-6)+"px";h.style.animationDelay=i*.15+"s";$("L").appendChild(h);setTimeout(()=>h.remove(),1800)}}
+function poke(b){if(sc)return;b.jv=-300;b.s="idle";b.t=1.8;heart(b,2);say(b,pk(["хи-хи","🥰","ой!","🍯","✨","😊"]),1500)}
+function pickGoal(b){const r=Math.random();b.sp=50;
+if(r<.45){b.s="walk";wander(b)}else if(r<.78){b.s="idle";b.t=2+Math.random()*3;if(Math.random()<.5)say(b,pk(["💭","🍯","🎮","✨","🎵","📅"]),2200)}
+else if(r<.92){b.s="nap";b.t=4+Math.random()*3;say(b,"💤",5000)}else{b.s="idle";b.t=1;b.jv=-260}}
+function near(b){return Math.hypot(b.tx-b.x,b.ty-b.y)<6}
+function face(b,es,ms){if(b.es!==es){b.es=es;["eo","eh","ec"].forEach(k=>b.q[k].style.display=k==="e"+es?"":"none")}if(b.ms!==ms){b.ms=ms;["ms","mo","mp"].forEach(k=>b.q[k].style.display=k==="m"+ms?"":"none")}}
+function show(k,mine){startScene(k,mine,false)}
+function startScene(type,mine,quiet){if(sc){if(!quiet)pend=[type,mine];return}
+const mx=SW()*.3+Math.random()*SW()*.4,my=SH()*.3+Math.random()*SH()*.15;sc={type,ph:"go",t:0,mx,my,lock:false};
+B.forEach(b=>{b.s="walk";b.bu.style.opacity=0;b.pose=null;b.sp=80});
+if(type==="chase"){sc.c=Math.random()<.5?0:1;B[sc.c].sp=95;sc.rt=0}else{B[0].tx=mx-70;B[1].tx=mx-10;B[0].ty=B[1].ty=my}
+if(!quiet){const t=$("toast");t.textContent=(mine?"Ты: ":"От второй половинки: ")+TXT[type];t.style.display="block";setTimeout(()=>t.style.display="none",5500)}}
+function toHug(mx,my){sc={type:"hug",ph:"go",t:0,mx,my,lock:false};B.forEach(q=>{q.pose=null;q.sp=70});B[0].tx=mx-70;B[1].tx=mx-10;B[0].ty=B[1].ty=my}
+function runSc(dt){const s=sc,[a,b]=B;s.t+=dt;
+if(s.type==="chase"){const c=B[s.c],r=B[1-s.c];c.tx=r.x;c.ty=r.y;s.rt-=dt;if(s.rt<=0){s.rt=1.1;wander(r)}
+if(Math.hypot(c.x-r.x,c.y-r.y)<55||s.t>9)toHug(Math.min(SW()*.7,Math.max(SW()*.3,(a.x+b.x)/2+40)),Math.min(SH()*.45,Math.max(SH()*.3,(a.y+b.y)/2)));return}
+if(s.ph==="go"){if((near(a)&&near(b))||s.t>9){s.ph="hold";s.t=0;s.lock=true;a.d=1;b.d=-1;if(s.type!=="poke"){a.tx=s.mx-23-40;b.tx=s.mx+23-40;B.forEach(q=>q.sp=28)}}return}
+if(s.ph==="hold"){
+if(s.type==="poke"){a.d=-1;const w=s.t<2.4;a.pose={l:-72,r:72,e:"c",m:"p"};b.pose={l:6,r:-95+(w?Math.sin(s.t*16)*14:0),h:-3,m:w?"s":"p"};
+if(!s.bb){s.bb=1;say(a,"💢",2400);say(b,"эй!",1500)}if(s.t>2.4&&!s.b2){s.b2=1;say(b,"🥺",2000)}
+if(s.t>3.6){toHug(s.mx,s.my)}return}
+const p=Math.min(1,s.t/.7),sw=Math.sin(s.t*3)*3;
+B.forEach(q=>{q.pose=s.type==="hug"?{l:-70*p,r:-115*p+Math.sin(s.t*3)*5,h:9*p,e:p>.5?"h":"o",m:p>.5?"o":"s",rot:sw,sx:1+.03*p}:{l:6,r:-6,h:10*p,e:"h",m:"s",rot:sw}});
+s.hr=(s.hr||0)-dt;if(s.hr<=0){s.hr=.55;heart(a,1);heart(b,1)}
+if(s.t>3.3){s.ph="rel";s.t=0;a.tx=s.mx-45-40;b.tx=s.mx+45-40;B.forEach(q=>q.sp=55)}return}
+B.forEach(q=>q.pose={l:150,r:-150,e:"h",m:"o"});if(!s.j&&s.t>.35){s.j=1;B.forEach(q=>q.jv=-300)}
+if(s.t>1.1){B.forEach(q=>{q.pose=null;q.sp=50;q.s="idle";q.t=1.5});sc=null;if(pend){const[t,m]=pend;pend=null;startScene(t,m,false)}}}
+let last=performance.now();
+function tick(t){const dt=Math.min((t-last)/1000,.1);last=t;T+=dt;if(sc)runSc(dt);
+B.forEach((b,i)=>{const o=B[1-i],p=b.pose,lk=sc&&sc.lock;
+if(!sc&&(b.s==="idle"||b.s==="nap")){b.t-=dt;if(b.t<=0)pickGoal(b)}
+let mov=0;if(sc||b.s==="walk"){const dx=b.tx-b.x,dy=b.ty-b.y,dist=Math.hypot(dx,dy);
+if(dist>5){const st=Math.min(dist,b.sp*dt);b.x+=dx/dist*st;b.y+=dy/dist*st;if(Math.abs(dx)>3&&!lk)b.d=dx>0?1:-1;b.ph+=dt*b.sp*.2;mov=1}else if(!sc)pickGoal(b)}
+if(!mov&&b.s!=="nap"&&!lk)b.d=o.x>b.x?1:-1;
+const sw=Math.sin(b.ph);let tl,tr,th=0,es="o",ms="s",ly=0,rr=0,hop=0,sx=1,sy=1,rot=0;
+if(mov){const s=Math.abs(sw);ly=-Math.max(0,sw)*9;rr=-Math.max(0,-sw)*9;hop=-s*3;sy=1-.05*(1-s);sx=1+.03*(1-s);rot=sw*3;const A=b.sp>70?34:24;tl=6+sw*A;tr=-6+sw*A;th=sw*3}
+else if(b.s==="nap"&&!p){sy=.88+.02*Math.sin(T*1.5+i);sx=1.04;tl=2;tr=-2;es="c"}
+else{sy=1+.02*Math.sin(T*2+i);sx=1-.01*Math.sin(T*2+i);tl=5+Math.sin(T*1.6+i)*3;tr=-(5+Math.sin(T*1.6+i+1)*3);th=Math.sin(T*1.2+i)*2}
+if(p){tl=p.l;tr=p.r;th=p.h||0;es=p.e||"o";ms=p.m||"s";if(!mov)rot=0;rot+=p.rot||0;sx*=p.sx||1}
+const k=Math.min(1,dt*12);b.cl+=(tl-b.cl)*k;b.cr+=(tr-b.cr)*k;b.ch+=(th-b.ch)*k;
+b.bn-=dt;if(b.bn<=0){b.bl=.12;b.bn=2.5+Math.random()*3}if(b.bl>0)b.bl-=dt;
+if(b.jv!==0||b.jy<0){b.jv+=900*dt;b.jy+=b.jv*dt;if(b.jy>=0){b.jy=0;b.jv=0}}
+const q=b.q;q.aL.setAttribute("transform","rotate("+b.cl.toFixed(1)+" 25 84)");q.aR.setAttribute("transform","rotate("+b.cr.toFixed(1)+" 95 84)");
+q.lL.setAttribute("transform","translate(0 "+ly.toFixed(1)+")");q.lR.setAttribute("transform","translate(0 "+rr.toFixed(1)+")");
+q.h.setAttribute("transform","rotate("+b.ch.toFixed(1)+" 60 86)");q.eo.setAttribute("transform","translate(0 50) scale(1 "+(b.bl>0?.1:1)+") translate(0 -50)");face(b,es,ms);
+b.f.style.transform="translateY("+(hop+b.jy)+"px) rotate("+rot+"deg) scale("+(sx*b.d)+","+sy+")";
+b.e.style.transform="translate("+b.x+"px,"+b.y+"px)";b.e.style.zIndex=Math.round(b.y)});
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function auto(){if(!sc)startScene(pk(["hug","hug","chase","love","poke"]),true,true)}
+setTimeout(auto,5000);setInterval(auto,15000);
+function mv(n){cur.setMonth(cur.getMonth()+n);render()}
+function pick(d){sel=d;$("da").value=d;render()}
+const CFG={API:"https://ТВОЙ-ПРОЕКТ.supabase.co/functions/v1/api",APP_LINK:"https://t.me/ТВОЙ_БОТ/ТВОЁ_ПРИЛОЖЕНИЕ"};
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#f1e0c8");tg.setBackgroundColor("#f1e0c8")}catch(e){}}
+let code="",lastEv=null;
+async function api(action,x){const r=await fetch(CFG.API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({initData:tg?tg.initData:"",action},x||{}))});
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Ошибка "+r.status));return j}
+function apply(s){me=s.me;plans=s.plans;code=s.code;$("mycode").textContent=code;$("inv").style.display=s.partners<2?"block":"none";
+$("st").textContent=s.partners<2?"Ждём вторую половинку…":"Синхронизировано ✓";
+const e=s.event;if(lastEv===null)lastEv=e?e.ts:0;else if(e&&e.ts>lastEv){lastEv=e.ts;if(e.by!==me&&Date.now()-e.ts<20000&&TXT[e.kind])show(e.kind,false)}
+render()}
+async function sync(a,x){try{apply(await api(a||"state",x))}catch(e){$("st").textContent="Нет связи с сервером"}}
+function act(k){show(k,true);sync("bear",{kind:k})}
+async function add(){const t=$("ti").value.trim(),d=$("da").value;if(!t||!d)return;$("ti").value="";sel=d;await sync("add",{title:t,date:d,time:$("tm").value||""});act("hug")}
+async function tog(id,v){await sync("toggle",{id,done:!v});if(!v)act("love")}
+async function del(id){await sync("del",{id})}
+function invite(){const l=CFG.APP_LINK+"?startapp="+code,tx="Давай планировать вместе 🐻";
+if(tg)tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(l)+"&text="+encodeURIComponent(tx));else navigator.clipboard&&navigator.clipboard.writeText(l)}
+function joinCode(){api("join",{code:$("jc").value}).then(apply).catch(e=>tg&&tg.showAlert?tg.showAlert(e.message):alert(e.message))}
+function row(p){return '<div class="p'+(p.done?' dn2':'')+'"><input type="checkbox" style="width:22px;height:22px" '+(p.done?'checked ':'')+'onchange="tog(\''+p.id+'\','+p.done+')"><div class="m"><b>'+esc(p.title)+'</b><small>'+p.date.split("-").reverse().join(".")+(p.time?" в "+esc(p.time):"")+'</small></div><button onclick="del(\''+p.id+'\')">✕</button></div>'}
+const cmp=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+function render(){
+$("mt").textContent=MN[cur.getMonth()]+" "+cur.getFullYear();
+let h=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>'<div class="dn">'+x+'</div>').join("");
+const off=(cur.getDay()+6)%7,n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+for(let i=0;i<off;i++)h+="<div></div>";
+for(let d=1;d<=n;d++){const k=iso(new Date(cur.getFullYear(),cur.getMonth(),d)),has=plans.some(p=>p.date===k);
+h+='<div class="d'+(k===today?" t":"")+(k===sel?" s":"")+'" onclick="pick(\''+k+'\')">'+d+(has?"<i></i>":"")+"</div>"}
+$("g").innerHTML=h;
+$("sd").textContent="Планы на "+sel.split("-").reverse().join(".");
+const day=plans.filter(p=>p.date===sel).sort(cmp);$("dl").innerHTML=day.length?day.map(row).join(""):'<div class="cap" style="padding:8px">Пока пусто — добавьте что-нибудь 💕</div>';
+const up=plans.filter(p=>p.date>=today&&!p.done).sort(cmp).slice(0,8);$("up").innerHTML=up.length?up.map(row).join(""):'<div class="cap" style="padding:8px">Нет ближайших планов</div>'}
+$("da").value=today;render();
+sync();setInterval(()=>{if(!document.hidden)sync()},3000);
+</script></body></html>
